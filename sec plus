@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<title>CompTIA Security+ SY0-701 &mdash; 3-Week Study Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FORCE DARK MODE — explicit on every root element
+   ============================================================ */
+:root {
+  color-scheme: dark;
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --surface2:  #1c2333;
+  --border:    #30363d;
+  --border2:   #21262d;
+  --navy:      #1f2d4a;
+  --blue:      #58a6ff;
+  --teal:      #39d0d8;
+  --green:     #3fb950;
+  --amber:     #d29922;
+  --purple:    #bc8cff;
+  --red:       #f85149;
+  --white:     #f0f6fc;
+  --text:      #e6edf3;
+  --muted:     #8b949e;
+  --muted2:    #6e7681;
+  --w1:        #3fb950;
+  --w2:        #58a6ff;
+  --w3:        #bc8cff;
+  --card-glow-blue:   rgba(88,166,255,0.07);
+  --card-glow-green:  rgba(63,185,80,0.07);
+  --card-glow-purple: rgba(188,140,255,0.07);
+}
+
+/* Critical: force dark on html AND body so GitHub Pages can’t override */
+html, body {
+background-color: #0d1117 !important;
+background: #0d1117 !important;
+color: #e6edf3 !important;
+margin: 0;
+padding: 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+font-family: ‘Inter’, system-ui, sans-serif;
+font-size: 14px;
+line-height: 1.6;
+min-height: 100vh;
+background-color: var(–bg);
+color: var(–text);
+}
+
+/* Grid texture overlay */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(88,166,255,0.025) 1px, transparent 1px),
+linear-gradient(90deg, rgba(88,166,255,0.025) 1px, transparent 1px);
+background-size: 48px 48px;
+pointer-events: none;
+z-index: 0;
+}
+
+/* ============================================================
+TYPOGRAPHY
+============================================================ */
+h1, h2, h3 { font-family: ‘Syne’, sans-serif; margin: 0; }
+code, .mono { font-family: ‘JetBrains Mono’, monospace; }
+
+a { color: var(–blue); text-decoration: none; }
+a:hover { text-decoration: underline; opacity: 0.85; }
+
+/* ============================================================
+LAYOUT
+============================================================ */
+.page-wrap {
+position: relative;
+z-index: 1;
+max-width: 1080px;
+margin: 0 auto;
+padding: 0 20px 80px;
+}
+
+/* ============================================================
+SITE HEADER
+============================================================ */
+.site-header {
+background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+border-bottom: 1px solid var(–border);
+padding: 0;
+margin-bottom: 0;
+}
+
+.header-top {
+max-width: 1080px;
+margin: 0 auto;
+padding: 36px 20px 28px;
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+gap: 24px;
+flex-wrap: wrap;
+}
+
+.header-eyebrow {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+color: var(–teal);
+letter-spacing: 3px;
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+.header-title {
+font-family: ‘Syne’, sans-serif;
+font-size: clamp(28px, 5vw, 48px);
+font-weight: 800;
+line-height: 1.05;
+color: var(–white);
+background: linear-gradient(135deg, #f0f6fc 0%, #58a6ff 50%, #bc8cff 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 8px;
+}
+
+.header-sub {
+font-size: 14px;
+color: var(–muted);
+font-weight: 400;
+}
+
+.header-badge {
+background: var(–surface2);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 14px 20px;
+text-align: right;
+white-space: nowrap;
+}
+.header-badge .badge-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+color: var(–muted);
+letter-spacing: 1.5px;
+text-transform: uppercase;
+}
+.header-badge .badge-val {
+font-family: ‘Syne’, sans-serif;
+font-size: 20px;
+font-weight: 700;
+color: var(–white);
+margin-top: 2px;
+}
+
+/* ============================================================
+FACT BAR
+============================================================ */
+.fact-bar {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+border-top: 1px solid var(–border);
+}
+
+.fact {
+padding: 14px 20px;
+border-right: 1px solid var(–border);
+background: var(–surface);
+}
+.fact:last-child { border-right: none; }
+.fact-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 9px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 4px;
+}
+.fact-val {
+font-family: ‘Syne’, sans-serif;
+font-size: 18px;
+font-weight: 700;
+color: var(–white);
+}
+.fact:nth-child(1) .fact-val { color: var(–teal); }
+.fact:nth-child(2) .fact-val { color: var(–blue); }
+.fact:nth-child(3) .fact-val { color: var(–amber); }
+.fact:nth-child(4) .fact-val { color: var(–green); }
+
+/* ============================================================
+MAIN PAGE
+============================================================ */
+.main-content { padding-top: 40px; }
+
+/* Section label */
+.section-hdr {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 20px;
+margin-top: 44px;
+}
+.section-hdr h2 {
+font-family: ‘Syne’, sans-serif;
+font-size: 18px;
+font-weight: 700;
+color: var(–white);
+}
+.section-hdr::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: var(–border);
+}
+.section-icon {
+font-size: 18px;
+flex-shrink: 0;
+}
+
+/* ============================================================
+LEGEND
+============================================================ */
+.legend {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 12px;
+margin-bottom: 8px;
+}
+.legend-item {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 14px 16px;
+display: flex;
+gap: 10px;
+align-items: flex-start;
+transition: border-color 0.2s;
+}
+.legend-item:hover { border-color: var(–blue); }
+.legend-dot {
+width: 8px; height: 8px;
+border-radius: 2px;
+flex-shrink: 0;
+margin-top: 4px;
+}
+.legend-label {
+font-weight: 600;
+font-size: 12px;
+color: var(–white);
+margin-bottom: 2px;
+}
+.legend-desc { font-size: 11px; color: var(–muted); }
+
+/* ============================================================
+TIPS
+============================================================ */
+.tips-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+}
+.tip-card {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 16px 18px;
+display: flex;
+gap: 14px;
+align-items: flex-start;
+transition: border-color 0.2s, background 0.2s;
+}
+.tip-card:hover { border-color: var(–border2); background: var(–surface2); }
+.tip-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.tip-title {
+font-family: ‘Syne’, sans-serif;
+font-size: 13px;
+font-weight: 700;
+color: var(–white);
+margin-bottom: 4px;
+}
+.tip-body { font-size: 12.5px; color: var(–muted); line-height: 1.55; }
+
+/* ============================================================
+WEEKS
+============================================================ */
+.week { margin-bottom: 36px; }
+
+.week-banner {
+display: flex;
+align-items: stretch;
+border-radius: 8px;
+overflow: hidden;
+border: 1px solid var(–border);
+margin-bottom: 12px;
+}
+.week-num {
+padding: 12px 20px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: #0d1117;
+display: flex;
+align-items: center;
+min-width: 120px;
+justify-content: center;
+}
+.week-title-bar {
+background: var(–surface);
+padding: 12px 20px;
+font-family: ‘Syne’, sans-serif;
+font-size: 16px;
+font-weight: 700;
+display: flex;
+align-items: center;
+flex: 1;
+}
+
+/* ============================================================
+DAY CARDS
+============================================================ */
+.days { display: flex; flex-direction: column; gap: 8px; }
+
+.day-card {
+display: grid;
+grid-template-columns: 72px 1fr;
+border: 1px solid var(–border);
+border-radius: 10px;
+overflow: hidden;
+background: var(–surface);
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+.day-card:hover {
+border-color: rgba(88,166,255,0.4);
+box-shadow: 0 0 0 1px rgba(88,166,255,0.1), 0 4px 16px rgba(0,0,0,0.3);
+}
+.day-rest {
+opacity: 0.65;
+border-style: dashed;
+}
+.day-rest:hover { border-color: var(–border); box-shadow: none; opacity: 0.75; }
+
+.day-label {
+background: #1f2d4a;
+color: var(–blue);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+writing-mode: vertical-lr;
+text-orientation: mixed;
+transform: rotate(180deg);
+padding: 12px 0;
+}
+.day-label-rest {
+background: var(–surface2);
+color: var(–muted);
+}
+
+.day-body {
+padding: 16px 18px;
+background: var(–surface);
+}
+.day-body-rest { background: var(–surface2); }
+
+.day-title {
+font-family: ‘Syne’, sans-serif;
+font-size: 14px;
+font-weight: 700;
+color: var(–white);
+margin-bottom: 5px;
+line-height: 1.3;
+}
+.day-desc {
+font-size: 12.5px;
+color: var(–muted);
+margin-bottom: 10px;
+line-height: 1.55;
+}
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tag {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+font-weight: 400;
+padding: 3px 8px;
+border-radius: 4px;
+border: 1px solid var(–border);
+background: var(–surface2);
+color: var(–muted);
+letter-spacing: 0.3px;
+}
+
+/* ============================================================
+RESOURCE SECTIONS
+============================================================ */
+.res-group { margin-top: 10px; }
+
+.res-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 9.5px;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 5px;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.res-link {
+display: block;
+font-size: 12px;
+padding: 2px 0 2px 14px;
+line-height: 1.5;
+transition: opacity 0.15s;
+}
+.res-link:hover { opacity: 0.75; text-decoration: underline; }
+
+/* ============================================================
+LABS SECTION
+============================================================ */
+.labs-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+.lab-card {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 18px;
+display: flex;
+gap: 14px;
+align-items: flex-start;
+transition: border-color 0.2s;
+}
+.lab-card:hover { border-color: var(–green); }
+.lab-icon { font-size: 26px; flex-shrink: 0; }
+.lab-name {
+font-family: ‘Syne’, sans-serif;
+font-size: 14px;
+font-weight: 700;
+color: var(–green);
+margin-bottom: 5px;
+}
+.lab-desc { font-size: 12px; color: var(–muted); line-height: 1.5; margin-bottom: 6px; }
+.lab-url { font-size: 11.5px; color: var(–blue); font-family: ‘JetBrains Mono’, monospace; }
+
+/* ============================================================
+EXAM INFO FOOTER BANNER
+============================================================ */
+.exam-banner {
+margin-top: 44px;
+background: linear-gradient(135deg, rgba(31,45,74,0.8), rgba(28,35,51,0.8));
+border: 1px solid rgba(88,166,255,0.25);
+border-radius: 12px;
+padding: 24px 28px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+flex-wrap: wrap;
+}
+.exam-banner-text { font-size: 13px; color: var(–muted); line-height: 1.7; }
+.exam-banner-text strong { color: var(–white); }
+.exam-banner-badge {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 13px;
+font-weight: 700;
+color: var(–purple);
+background: rgba(188,140,255,0.1);
+border: 1px solid rgba(188,140,255,0.3);
+border-radius: 6px;
+padding: 10px 18px;
+white-space: nowrap;
+letter-spacing: 1px;
+}
+
+/* ============================================================
+SITE FOOTER
+============================================================ */
+.site-footer {
+background: var(–surface);
+border-top: 1px solid var(–border);
+padding: 28px 20px;
+text-align: center;
+margin-top: 60px;
+}
+.footer-links {
+display: flex;
+gap: 8px;
+justify-content: center;
+flex-wrap: wrap;
+margin-bottom: 10px;
+}
+.footer-links a {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+color: var(–blue);
+}
+.footer-links span { color: var(–border); }
+.footer-copy { font-size: 11px; color: var(–muted2); }
+
+/* ============================================================
+RESPONSIVE
+============================================================ */
+@media (max-width: 680px) {
+.fact-bar { grid-template-columns: repeat(2, 1fr); }
+.tips-grid { grid-template-columns: 1fr; }
+.legend { grid-template-columns: 1fr; }
+.labs-grid { grid-template-columns: 1fr; }
+.day-card { grid-template-columns: 52px 1fr; }
+.day-label { font-size: 9px; letter-spacing: 1px; }
+.header-top { flex-direction: column; align-items: flex-start; }
+.header-badge { text-align: left; }
+.exam-banner { flex-direction: column; }
+}
+
+@media (max-width: 440px) {
+.week-banner { flex-direction: column; }
+.week-num { writing-mode: horizontal-tb; min-width: unset; justify-content: flex-start; }
+}
+
+/* ============================================================
+ANIMATIONS
+============================================================ */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(12px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+.site-header   { animation: fadeUp 0.5s ease both; }
+.main-content  { animation: fadeUp 0.5s 0.1s ease both; }
+</style>
+
+</head>
+<body style="background-color:#0d1117;color:#e6edf3;">
+
+<!-- ── HEADER ─────────────────────────────────── -->
+
+<header class="site-header" style="background:#161b22;">
+  <div class="header-top">
+    <div>
+      <div class="header-eyebrow">// Study Plan</div>
+      <h1 class="header-title">CompTIA Security+</h1>
+      <div class="header-sub">SY0-701 &nbsp;&middot;&nbsp; 3 Weeks &nbsp;&middot;&nbsp; For beginners with no prior IT experience</div>
+    </div>
+    <div class="header-badge" style="background:#1c2333;border-color:#30363d;">
+      <div class="badge-label">Exam Code</div>
+      <div class="badge-val" style="color:#f0f6fc;">SY0-701</div>
+    </div>
+  </div>
+  <div class="fact-bar" style="background:#161b22;border-top:1px solid #30363d;">
+    <div class="fact" style="background:#161b22;border-right:1px solid #30363d;">
+      <div class="fact-label">Exam Code</div>
+      <div class="fact-val" style="color:#39d0d8;">SY0-701</div>
+    </div>
+    <div class="fact" style="background:#161b22;border-right:1px solid #30363d;">
+      <div class="fact-label">Questions</div>
+      <div class="fact-val" style="color:#58a6ff;">90 (MC + PBQ)</div>
+    </div>
+    <div class="fact" style="background:#161b22;border-right:1px solid #30363d;">
+      <div class="fact-label">Duration</div>
+      <div class="fact-val" style="color:#d29922;">90 Minutes</div>
+    </div>
+    <div class="fact" style="background:#161b22;">
+      <div class="fact-label">Passing Score</div>
+      <div class="fact-val" style="color:#3fb950;">750 / 900</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── MAIN ───────────────────────────────────── -->
+
+<div class="page-wrap">
+<div class="main-content" style="background:transparent;">
+
+  <!-- Legend -->
+
+  <div class="section-hdr" style="margin-top:32px;">
+    <span class="section-icon">&#128270;</span>
+    <h2>Resource Key</h2>
+  </div>
+  <div class="legend">
+    <div class="legend-item" style="background:#161b22;border-color:#30363d;">
+      <div class="legend-dot" style="background:#58a6ff;"></div>
+      <div>
+        <div class="legend-label" style="color:#58a6ff;">&#9654; Professor Messer</div>
+        <div class="legend-desc" style="color:#8b949e;">Free video course &mdash; professormesser.com</div>
+      </div>
+    </div>
+    <div class="legend-item" style="background:#161b22;border-color:#30363d;">
+      <div class="legend-dot" style="background:#d29922;"></div>
+      <div>
+        <div class="legend-label" style="color:#d29922;">&#128221; ExamCompass</div>
+        <div class="legend-desc" style="color:#8b949e;">Topic quizzes &mdash; examcompass.com</div>
+      </div>
+    </div>
+    <div class="legend-item" style="background:#161b22;border-color:#30363d;">
+      <div class="legend-dot" style="background:#3fb950;"></div>
+      <div>
+        <div class="legend-label" style="color:#3fb950;">&#128300; Free Labs</div>
+        <div class="legend-desc" style="color:#8b949e;">Hands-on practice &mdash; tryhackme.com &amp; more</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+
+  <div class="section-hdr">
+    <span class="section-icon">&#128161;</span>
+    <h2>Study Tips</h2>
+  </div>
+  <div class="tips-grid">
+
+  <div class="tip-card">
+    <div class="tip-icon">🎥</div>
+    <div class="tip-content">
+      <div class="tip-title">Watch, Quiz, Then Lab</div>
+      <div class="tip-body">Follow the daily order: Professor Messer video → ExamCompass quiz to test retention → hands-on lab to apply it. This 3-step loop locks in knowledge far better than passive viewing alone.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">📝</div>
+    <div class="tip-content">
+      <div class="tip-title">Build a Cheat Sheet Daily</div>
+      <div class="tip-body">Write key acronyms and definitions in your own words each day. The act of writing reinforces memory far better than re-reading notes passively.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🔁</div>
+    <div class="tip-content">
+      <div class="tip-title">Target 80%+ on Practice Tests</div>
+      <div class="tip-body">Aim for 30+ questions per day from Week 2 onward. Consistently hitting 80% on ExamCompass is a reliable signal you are ready for the real exam.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🧠</div>
+    <div class="tip-content">
+      <div class="tip-title">Think Like a Defender</div>
+      <div class="tip-body">Exam scenarios ask 'what should you do?' — always default to least privilege, defense-in-depth, and following policy before applying a technical fix.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🔬</div>
+    <div class="tip-content">
+      <div class="tip-title">Labs Build Real Understanding</div>
+      <div class="tip-body">ExamCompass tests knowledge recall. Labs build scenario understanding. Both together make performance-based questions (PBQs) much more approachable.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">⏰</div>
+    <div class="tip-content">
+      <div class="tip-title">Time Management on Exam Day</div>
+      <div class="tip-body">Allow about 60 seconds per question. Flag difficult ones and move on. Leave PBQs (drag-and-drop tasks) for last if they slow you down — multiple choice questions score first.</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Weeks -->
+
+  <section class="week">
+    <div class="week-banner">
+      <div class="week-num" style="background:var(--w1)">WEEK 01</div>
+      <div class="week-title-bar" style="color:var(--w1)">Foundations &amp; Core Concepts</div>
+    </div>
+    <div class="days">
+
+```
+<div class="day-card">
+  <div class="day-label">MON</div>
+  <div class="day-body">
+    <div class="day-title">Intro to Security+ — CIA Triad, AAA &amp; Security Controls</div>
+    <div class="day-desc">Understand the exam format (90 questions, 90 min), domain weightings, and study strategy. Learn the CIA Triad (Confidentiality, Integrity, Availability), the AAA framework, and security control categories.</div>
+    <div class="tag-row"><span class="tag">Exam Overview</span><span class="tag">CIA Triad</span><span class="tag">AAA</span><span class="tag">Security Controls</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/how-to-pass-your-sy0-701-security-exam" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; How to Pass Your SY0-701 Exam (10:06)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-controls-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Security Controls (11:48)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/the-cia-triad-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› The CIA Triad (5:17)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/authentication-authorization-and-accounting-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Authentication, Authorization & Accounting (9:03)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-security-controls-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Security Controls Quiz (15 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-1-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 1 — Mixed Topics (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/path/outline/presecurity" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Pre-Security Path (free, browser-based)</a>
+</div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-label">TUE</div>
+  <div class="day-body">
+    <div class="day-title">Networking Fundamentals — TCP/IP, OSI &amp; Protocols</div>
+    <div class="day-desc">Learn TCP/IP, the 7-layer OSI model, IP addressing (IPv4/IPv6), and key ports and protocols — HTTP 80, HTTPS 443, DNS 53, SSH 22. This underpins almost every security topic on the exam.</div>
+    <div class="tag-row"><span class="tag">TCP/IP</span><span class="tag">OSI Model</span><span class="tag">Ports &amp; Protocols</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-infrastructure-concepts-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Network Infrastructure Concepts (6:56)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-protocols-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Secure Protocols (4:47)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/common-threat-vectors-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Common Threat Vectors (17:14)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-secure-network-protocols-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Secure Network Protocols Quiz (8 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-2-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 2 — Mixed Topics (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/introtonetworking" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Intro to Networking (free room)</a>
+</div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-label">WED</div>
+  <div class="day-body">
+    <div class="day-title">Threats, Attacks &amp; Malware Types</div>
+    <div class="day-desc">Study malware types (virus, worm, ransomware, spyware, rootkit) and social engineering attacks (phishing, vishing, smishing, impersonation). Build a cheat sheet of attack types as you go.</div>
+    <div class="tag-row"><span class="tag">Malware</span><span class="tag">Social Engineering</span><span class="tag">Phishing</span><span class="tag">Vishing</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/an-overview-of-malware-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; An Overview of Malware (6:06)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/viruses-and-worms-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Viruses and Worms (5:54)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-malware-types-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Other Malware Types — Rootkits, Keyloggers (7:32)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/phishing-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Phishing (6:32)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/impersonation-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Impersonation (5:52)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-malware-attacks-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Malware Attacks Quiz (11 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-social-engineering-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Social Engineering Quiz (14 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/malmalintroductory" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Malware Analysis Intro (free room)</a>
+```
+
+<a href="https://blueteamlabs.online/" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">› Blue Team Labs Online — Free Threat Analysis Challenges</a>
+</div>
+</div>
+</div>
+
+```
+<div class="day-card">
+  <div class="day-label">THU</div>
+  <div class="day-body">
+    <div class="day-title">Application Attack Vectors</div>
+    <div class="day-desc">Dive into SQL injection, cross-site scripting (XSS), buffer overflows, on-path (MitM) attacks, and password attacks. Learn what makes each dangerous and update your cheat sheet.</div>
+    <div class="tag-row"><span class="tag">SQL Injection</span><span class="tag">XSS</span><span class="tag">MitM / On-path</span><span class="tag">Password Attacks</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sql-injection-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; SQL Injection (5:09)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cross-site-scripting-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Cross-site Scripting / XSS (8:34)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/buffer-overflows-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Buffer Overflows (3:37)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/on-path-attacks-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› On-path / MitM Attacks (5:30)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-attacks-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Password Attacks (7:15)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-practice-test-3-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Practice Test 3 — Attacks &amp; Vulnerabilities (25 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-4-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 4 — Mixed Topics (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/sqlinjectionlm" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — SQL Injection Lab (free room)</a>
+```
+
+<a href="https://tryhackme.com/room/xss" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">› TryHackMe — Cross-site Scripting Lab (free room)</a>
+</div>
+</div>
+</div>
+
+```
+<div class="day-card">
+  <div class="day-label">FRI</div>
+  <div class="day-body">
+    <div class="day-title">Cryptography Basics</div>
+    <div class="day-desc">Learn symmetric vs asymmetric encryption, hashing (MD5, SHA), digital signatures, PKI, certificates, and TLS/SSL. Understand why these are used — not just what they are.</div>
+    <div class="tag-row"><span class="tag">Encryption</span><span class="tag">Hashing</span><span class="tag">PKI</span><span class="tag">TLS/SSL</span><span class="tag">Digital Signatures</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/public-key-infrastructure-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Public Key Infrastructure (9:08)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encrypting-data-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Encrypting Data (9:48)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hashing-and-digital-signatures-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Hashing and Digital Signatures (10:24)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/certificates-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Certificates (14:38)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/key-exchange-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Key Exchange (3:39)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-encryption-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Encryption Quiz (36 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-acronyms-quiz-part-1" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Acronyms Quiz Part 1 (35 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/cryptographyintro" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Cryptography Intro (free room)</a>
+</div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-label">SAT</div>
+  <div class="day-body">
+    <div class="day-title">Week 1 Review &amp; Practice Quiz Day</div>
+    <div class="day-desc">Review your full cheat sheet. Do 40 practice questions. For every wrong answer, re-read that topic — don't memorize answers, understand the reasoning. Identify your top 3 weak spots.</div>
+    <div class="tag-row"><span class="tag">Review</span><span class="tag">Practice Quiz</span><span class="tag">Weak Spot ID</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/indicators-of-compromise-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Indicators of Compromise (10:59)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/threat-actors-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Threat Actors (10:23)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-practice-test-5-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Practice Test 5 (25 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-6-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 6 (25 questions)</a>
+</div>
+
+```
+  </div>
+</div>
+
+  <div class="day-card day-rest">
+    <div class="day-label day-label-rest">SUN</div>
+    <div class="day-body day-body-rest">
+      <div class="day-title" style="color:var(--muted)">&#127807; Rest Day</div>
+      <div class="day-desc" style="font-style:italic;color:var(--muted)">Fully rest. Light optional reading only if motivated. Recovery is part of learning — your brain consolidates memory during downtime.</div>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <section class="week">
+    <div class="week-banner">
+      <div class="week-num" style="background:var(--w2)">WEEK 02</div>
+      <div class="week-title-bar" style="color:var(--w2)">Security Controls &amp; Infrastructure</div>
+    </div>
+    <div class="days">
+
+```
+<div class="day-card">
+  <div class="day-label">MON</div>
+  <div class="day-body">
+    <div class="day-title">Identity &amp; Access Management (IAM)</div>
+    <div class="day-desc">Study authentication factors (something you know/have/are), MFA, SSO, RBAC vs ABAC, and the principle of least privilege. IAM concepts appear in almost every exam scenario — give this day full attention.</div>
+    <div class="tag-row"><span class="tag">MFA</span><span class="tag">RBAC / ABAC</span><span class="tag">Least Privilege</span><span class="tag">SSO</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Identity and Access Management (12:46)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/access-controls-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Access Controls — Least Privilege (7:49)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/multifactor-authentication-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Multifactor Authentication (4:29)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-security-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Password Security (6:22)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-practice-test-7-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Practice Test 7 — IAM &amp; Access Control (25 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-acronyms-quiz-part-1" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Acronyms Quiz Part 1 — IAM Terms (35 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/iamflaws" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — IAM Vulnerabilities Room (free)</a>
+```
+
+<a href="https://letsdefend.io/" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">› LetsDefend — Free SOC Analyst Training</a>
+</div>
+</div>
+</div>
+
+```
+<div class="day-card">
+  <div class="day-label">TUE</div>
+  <div class="day-body">
+    <div class="day-title">Network Security Controls</div>
+    <div class="day-desc">Learn firewalls (stateful vs stateless, NGFW), IDS vs IPS, VPNs (site-to-site and remote access), DMZs, VLANs, and port security (802.1X). Understand how each layer of defense works together.</div>
+    <div class="tag-row"><span class="tag">Firewalls</span><span class="tag">IDS / IPS</span><span class="tag">VPN</span><span class="tag">DMZ / VLAN</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewalls-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Firewalls (11:31)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewall-types-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Firewall Types — UTM, NGFW, WAF (8:00)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/intrusion-prevention-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Intrusion Prevention — IDS vs IPS (5:14)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-communication-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Secure Communication / VPNs (9:55)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/port-security-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Port Security — 802.1X (3:50)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-practice-test-8-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Practice Test 8 — Network Security (25 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-9-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 9 — Mixed Topics (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/extendingyournetwork" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Extending Your Network / Firewalls (free room)</a>
+```
+
+<a href="https://blueteamlabs.online/" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">› Blue Team Labs Online — Network Defense Challenges (free)</a>
+</div>
+</div>
+</div>
+
+```
+<div class="day-card">
+  <div class="day-label">WED</div>
+  <div class="day-body">
+    <div class="day-title">Wireless &amp; Mobile Security</div>
+    <div class="day-desc">Cover WPA2 vs WPA3, evil twin attacks, deauthentication attacks, rogue access points, MDM, and BYOD policies. Learn why public WiFi is risky and how organizations defend against wireless threats.</div>
+    <div class="tag-row"><span class="tag">WPA3</span><span class="tag">MDM / BYOD</span><span class="tag">Evil Twin</span><span class="tag">Deauth Attacks</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/wireless-attacks-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Wireless Attacks (7:55)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/securing-wireless-and-mobile-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Securing Wireless and Mobile (8:58)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/wireless-security-settings-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Wireless Security Settings — WPA3, RADIUS (10:54)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/mobile-device-vulnerabilities-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Mobile Device Vulnerabilities (3:23)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-wireless-security-settings-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Wireless Security Settings Quiz (11 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-10-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 10 — Mixed Topics (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/wifihacking101" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — WiFi Hacking 101 (free room)</a>
+</div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-label">THU</div>
+  <div class="day-body">
+    <div class="day-title">Cloud &amp; Virtualization Security</div>
+    <div class="day-desc">Understand cloud models (IaaS, PaaS, SaaS), the shared responsibility model, containers and VMs, and cloud-specific threats. This is a growing exam domain — don't skip it.</div>
+    <div class="tag-row"><span class="tag">Cloud Models</span><span class="tag">Shared Responsibility</span><span class="tag">Containers / VMs</span><span class="tag">IoT</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Cloud Infrastructures — IaaS, PaaS, SaaS (9:56)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-specific-vulnerabilities-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Cloud-Specific Vulnerabilities (4:06)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-infrastructure-concepts-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Other Infrastructure — VMs, Containers, IoT (14:24)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/virtualization-vulnerabilities-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Virtualization Vulnerabilities (5:29)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-practice-test-11-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Practice Test 11 — Cloud &amp; Infrastructure (25 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-12-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 12 — Mixed Topics (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/cloudsecuritybasics" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Cloud Security Basics (free room)</a>
+```
+
+<a href="https://letsdefend.io/" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">› LetsDefend — Cloud Incident Response Labs (free tier)</a>
+</div>
+</div>
+</div>
+
+```
+<div class="day-card">
+  <div class="day-label">FRI</div>
+  <div class="day-body">
+    <div class="day-title">Application &amp; Data Security</div>
+    <div class="day-desc">Study the OWASP Top 10, Data Loss Prevention (DLP), data classification tiers, hardening techniques, and data monitoring. Learn how applications and data are protected at enterprise level.</div>
+    <div class="tag-row"><span class="tag">OWASP Top 10</span><span class="tag">DLP</span><span class="tag">Data Classification</span><span class="tag">Hardening</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/application-security-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Application Security — OWASP, Input Validation (8:26)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-types-and-classifications-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Data Types and Classifications (5:54)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/protecting-data-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Protecting Data — DLP, Encryption (14:28)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-techniques-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Hardening Techniques (12:11)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-application-security-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Application Security Quiz (13 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-13-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 13 — Mixed Topics (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/owasptop10" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — OWASP Top 10 Room (free)</a>
+</div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-label">SAT</div>
+  <div class="day-body">
+    <div class="day-title">Week 2 Review &amp; Scenario-Based Practice</div>
+    <div class="day-desc">Do 50 practice questions focusing on scenario-based ones. Practice identifying which security control to apply in a given situation. Update your cheat sheet with all new terms from the week.</div>
+    <div class="tag-row"><span class="tag">Scenario Questions</span><span class="tag">PBQ Practice</span><span class="tag">Cheat Sheet Update</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/segmentation-and-access-control-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Segmentation and Access Control (6:06)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/endpoint-security-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Endpoint Security — EDR (9:25)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-practice-test-14-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Practice Test 14 (25 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-15-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 15 (25 questions)</a>
+</div>
+
+```
+  </div>
+</div>
+
+  <div class="day-card day-rest">
+    <div class="day-label day-label-rest">SUN</div>
+    <div class="day-body day-body-rest">
+      <div class="day-title" style="color:var(--muted)">&#127807; Rest Day</div>
+      <div class="day-desc" style="font-style:italic;color:var(--muted)">Take the day off. Optional: watch one Professor Messer video on your weakest topic from Saturday's practice, then stop.</div>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <section class="week">
+    <div class="week-banner">
+      <div class="week-num" style="background:var(--w3)">WEEK 03</div>
+      <div class="week-title-bar" style="color:var(--w3)">Risk, Compliance &amp; Final Prep</div>
+    </div>
+    <div class="days">
+
+```
+<div class="day-card">
+  <div class="day-label">MON</div>
+  <div class="day-body">
+    <div class="day-title">Risk Management &amp; Business Continuity</div>
+    <div class="day-desc">Learn risk types (inherent, residual), risk responses (accept, transfer, avoid, mitigate), BCP vs DRP, and the key metrics: RTO, RPO, MTTR, and MTBF. These terms appear directly in exam questions.</div>
+    <div class="tag-row"><span class="tag">Risk Responses</span><span class="tag">BCP / DRP</span><span class="tag">RTO / RPO</span><span class="tag">MTTR / MTBF</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Risk Management (3:30)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Risk Analysis — Appetite, Registers (9:13)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-strategies-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Risk Management Strategies (3:12)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Business Impact Analysis — RTO, RPO, MTTR (2:55)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Resiliency — Clustering, Load Balancing (9:42)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-risk-management-concepts-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Risk Management Concepts Quiz (28 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-16-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 16 — Mixed Topics (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://letsdefend.io/" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; LetsDefend — Risk &amp; Governance Training Modules (free tier)</a>
+</div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-label">TUE</div>
+  <div class="day-body">
+    <div class="day-title">Governance, Compliance &amp; Privacy</div>
+    <div class="day-desc">Study frameworks (NIST, ISO 27001, SOC 2), key regulations (GDPR, HIPAA, PCI-DSS), security policies (AUP, NDA), and auditing basics. Know which regulation applies to which industry type.</div>
+    <div class="tag-row"><span class="tag">NIST / ISO 27001</span><span class="tag">HIPAA / GDPR</span><span class="tag">PCI-DSS</span><span class="tag">Auditing</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Security Policies — AUP, BCP (11:02)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/compliance-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Compliance — HIPAA, GDPR, PCI-DSS (8:06)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Privacy — Data Responsibilities (5:21)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Audits and Assessments (2:49)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-agreement-types-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Agreement Types Quiz — SLAs, NDAs (9 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-17-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 17 — Governance & Compliance (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/securityawarenessintro" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Security Awareness Intro (free room)</a>
+</div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-label">WED</div>
+  <div class="day-body">
+    <div class="day-title">Incident Response &amp; Threat Intelligence</div>
+    <div class="day-desc">Master the 6-step IR process: Preparation &gt; Identification &gt; Containment &gt; Eradication &gt; Recovery &gt; Lessons Learned. Learn SIEM, threat hunting, digital forensics, and Indicators of Compromise (IOCs).</div>
+    <div class="tag-row"><span class="tag">IR Process (6 Steps)</span><span class="tag">SIEM</span><span class="tag">IOCs</span><span class="tag">Threat Hunting</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Incident Response — 6-Step Process (9:14)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Incident Planning — Tabletop Exercises (6:50)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Digital Forensics — Chain of Custody (9:54)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Security Tools — SIEM (14:06)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/threat-intelligence-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Threat Intelligence — OSINT, IOCs (4:46)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-incident-response-activities-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Incident Response Activities Quiz (10 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-acronyms-quiz-part-9" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Acronyms Quiz Part 9 — IR & SIEM Terms (35 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/cyberkillchainzmt" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Cyber Kill Chain (free room)</a>
+```
+
+<a href="https://letsdefend.io/" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">› LetsDefend — SIEM Alert Investigation Labs (free tier)</a>
+<a href="https://blueteamlabs.online/" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">› Blue Team Labs Online — Incident Response Challenges (free)</a>
+</div>
+</div>
+</div>
+
+```
+<div class="day-card">
+  <div class="day-label">THU</div>
+  <div class="day-body">
+    <div class="day-title">Vulnerability Management &amp; Pen Testing</div>
+    <div class="day-desc">Learn vulnerability scanning vs penetration testing, CVE/CVSS scoring, patch management priorities, and pen test phases (recon, scanning, exploitation, post-exploitation, reporting). Understand rules of engagement.</div>
+    <div class="tag-row"><span class="tag">CVE / CVSS</span><span class="tag">Pen Test Phases</span><span class="tag">Patch Management</span><span class="tag">Recon</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-scanning-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Vulnerability Scanning (7:45)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-testing-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Penetration Testing — Rules of Engagement (6:21)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/analyzing-vulnerabilities-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Analyzing Vulnerabilities — CVE, CVSS (10:29)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Vulnerability Remediation — Patching (8:45)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Penetration Tests — Recon Techniques (5:29)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-vulnerability-management-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Vulnerability Management Quiz (20 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-penetration-testing-quiz" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Penetration Testing Quiz (10 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/room/vulnversity" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Vulnversity (Pen Test Basics, free room)</a>
+```
+
+<a href="https://tryhackme.com/room/openvas" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">› TryHackMe — OpenVAS Vulnerability Scanning (free room)</a>
+</div>
+</div>
+</div>
+
+```
+<div class="day-card">
+  <div class="day-label">FRI</div>
+  <div class="day-body">
+    <div class="day-title">Full Domain Review</div>
+    <div class="day-desc">Review all five SY0-701 domains by exam weight: Security Operations (28%), Program Management (20%), Threats &amp; Vulnerabilities (22%), Security Architecture (18%), General Security Concepts (12%). Drill all acronyms and finalize your cheat sheet.</div>
+    <div class="tag-row"><span class="tag">Domain Review</span><span class="tag">Acronym Drill</span><span class="tag">Final Cheat Sheet</span></div>
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--blue)">&#9654; PROFESSOR MESSER</div>
+  <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-trust-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">&#8250; Zero Trust (10:04)</a>
+```
+
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/mitigation-techniques-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Mitigation Techniques (6:51)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Security Awareness (6:45)</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/" target="_blank" rel="noopener" class="res-link" style="color:var(--blue)">› Full SY0-701 Course Index — All 121 Videos</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-acronyms-quiz-part-1" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Acronyms Quiz Part 1 (35 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-sy0-701-exam-acronyms-quiz-part-9" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Acronyms Quiz Part 9 (35 questions)</a>
+</div>
+
+```
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-label">SAT</div>
+  <div class="day-body">
+    <div class="day-title">Full Mock Exam Day</div>
+    <div class="day-desc">Take a timed 90-question practice exam (Jason Dion or Mike Chapple's Udemy test bank). Simulate real conditions: no pausing, no looking things up. Score yourself, then review every wrong answer in full.</div>
+    <div class="tag-row"><span class="tag">Mock Exam</span><span class="tag">Timed Conditions</span><span class="tag">Full Review</span></div>
+    
+    
+<div class="res-group">
+  <div class="res-label" style="color:var(--amber)">&#128221; EXAMCOMPASS QUIZZES</div>
+  <a href="https://www.examcompass.com/comptia-security-plus-practice-test-16-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">&#8250; Practice Test 16 — Final Round (25 questions)</a>
+```
+
+<a href="https://www.examcompass.com/comptia-security-plus-practice-test-17-exam-sy0-701" target="_blank" rel="noopener" class="res-link" style="color:var(--amber)">› Practice Test 17 — Final Round (25 questions)</a>
+</div>
+
+```
+<div class="res-group">
+  <div class="res-label" style="color:var(--green)">&#128300; FREE LABS</div>
+  <a href="https://tryhackme.com/path/outline/blueteam" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">&#8250; TryHackMe — Blue Team Path (full free learning path)</a>
+```
+
+<a href="https://blueteamlabs.online/" target="_blank" rel="noopener" class="res-link" style="color:var(--green)">› Blue Team Labs Online — Full Challenge Library (free)</a>
+</div>
+</div>
+</div>
+
+```
+  <div class="day-card day-rest">
+    <div class="day-label day-label-rest">SUN</div>
+    <div class="day-body day-body-rest">
+      <div class="day-title" style="color:var(--muted)">&#127807; Rest Day</div>
+      <div class="day-desc" style="font-style:italic;color:var(--muted)">Read your cheat sheet for 30 minutes only. No new material. Sleep well, eat well. You have put in the work — trust your preparation.</div>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- Labs -->
+
+  <div class="section-hdr">
+    <span class="section-icon">&#128300;</span>
+    <h2>Free Lab Platforms &mdash; Full Overview</h2>
+  </div>
+  <div class="labs-grid">
+
+  <div class="lab-card">
+    <div class="lab-icon">🔵</div>
+    <div class="lab-content">
+      <div class="lab-name">TryHackMe</div>
+      <div class="lab-desc">Best for beginners. Browser-based labs — no setup needed. Start with Pre-Security Path then Blue Team Path. Hundreds of free rooms covering every Security+ topic.</div>
+      <a href="https://tryhackme.com" target="_blank" rel="noopener" class="lab-url">https://tryhackme.com</a>
+    </div>
+  </div>
+
+  <div class="lab-card">
+    <div class="lab-icon">🛡️</div>
+    <div class="lab-content">
+      <div class="lab-name">Blue Team Labs Online</div>
+      <div class="lab-desc">Free gamified defensive security challenges. Great for incident response, log analysis, and forensics — all key exam areas.</div>
+      <a href="https://blueteamlabs.online" target="_blank" rel="noopener" class="lab-url">https://blueteamlabs.online</a>
+    </div>
+  </div>
+
+  <div class="lab-card">
+    <div class="lab-icon">🔍</div>
+    <div class="lab-content">
+      <div class="lab-name">LetsDefend</div>
+      <div class="lab-desc">Free SOC analyst training with simulated alerts, SIEM investigations, and malware analysis. Excellent for Security Operations domain prep.</div>
+      <a href="https://letsdefend.io" target="_blank" rel="noopener" class="lab-url">https://letsdefend.io</a>
+    </div>
+  </div>
+
+  <div class="lab-card">
+    <div class="lab-icon">📚</div>
+    <div class="lab-content">
+      <div class="lab-name">Cybrary (Free Tier)</div>
+      <div class="lab-desc">Free video courses and labs including a dedicated CompTIA Security+ learning path. Good supplement to Professor Messer with slightly different explanations.</div>
+      <a href="https://cybrary.it" target="_blank" rel="noopener" class="lab-url">https://cybrary.it</a>
+    </div>
+  </div>
+  </div>
+
+  <!-- Exam banner -->
+
+  <div class="exam-banner" style="background:linear-gradient(135deg,rgba(31,45,74,0.9),rgba(28,35,51,0.9));border-color:rgba(88,166,255,0.25);">
+    <div class="exam-banner-text">
+      <strong>Exam Code: SY0-701</strong> &nbsp;&middot;&nbsp;
+      90 questions (multiple choice + performance-based) &nbsp;&middot;&nbsp;
+      90 minutes &nbsp;&middot;&nbsp;
+      Passing score: 750 / 900 &nbsp;&middot;&nbsp;
+      Available at Pearson VUE (in-person or online proctored).<br>
+      <strong>Pro tip:</strong> Schedule your exam date before you start studying &mdash; a hard deadline sharpens focus considerably.
+    </div>
+    <div class="exam-banner-badge" style="color:#bc8cff;background:rgba(188,140,255,0.1);border-color:rgba(188,140,255,0.3);">SY0-701</div>
+  </div>
+
+</div><!-- /main-content -->
+</div><!-- /page-wrap -->
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+
+<footer class="site-footer" style="background:#161b22;border-top:1px solid #30363d;">
+  <div class="footer-links">
+    <a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/" target="_blank" rel="noopener">professormesser.com</a>
+    <span>&middot;</span>
+    <a href="https://www.examcompass.com" target="_blank" rel="noopener">examcompass.com</a>
+    <span>&middot;</span>
+    <a href="https://tryhackme.com" target="_blank" rel="noopener">tryhackme.com</a>
+    <span>&middot;</span>
+    <a href="https://blueteamlabs.online" target="_blank" rel="noopener">blueteamlabs.online</a>
+    <span>&middot;</span>
+    <a href="https://letsdefend.io" target="_blank" rel="noopener">letsdefend.io</a>
+    <span>&middot;</span>
+    <a href="https://cybrary.it" target="_blank" rel="noopener">cybrary.it</a>
+  </div>
+  <div class="footer-copy">CompTIA Security+ SY0-701 &mdash; 3-Week Study Plan &nbsp;&middot;&nbsp; Exam Code SY0-701 &nbsp;&middot;&nbsp; Passing Score 750/900</div>
+</footer>
+
+</body>
+</html>
